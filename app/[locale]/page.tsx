@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import {
   HeroSection,
   PartnerBrandsSection,
@@ -5,7 +7,12 @@ import {
   LocationSection,
 } from "@/sections";
 
-export default function HomePage() {
+export default function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale(use(params).locale);
   return (
     <div>
       <HeroSection />

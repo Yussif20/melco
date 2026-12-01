@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 
 interface PolicyCategory {
@@ -10,7 +12,12 @@ interface CorporateValue {
   description: string;
 }
 
-export default function GovernancePage() {
+export default function GovernancePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("Governance");
 
   const frameworkPoints = [

@@ -1,8 +1,15 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import OrganizationChart from "@/components/OrganizationChart";
 
-export default function AboutPage() {
+export default function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("About");
 
   return (

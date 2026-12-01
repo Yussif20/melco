@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,9 +13,16 @@ interface CategoryPageProps {
   }>;
 }
 
+export function generateStaticParams() {
+  return Object.keys(productsData).map((category) => ({ category }));
+}
+
+export const dynamicParams = false;
+
 export default async function CategoryPage({ params }: CategoryPageProps) {
-  const t = await getTranslations("Products");
   const { category, locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("Products");
 
   // Check if category exists
   if (!productsData[category as keyof typeof productsData]) {

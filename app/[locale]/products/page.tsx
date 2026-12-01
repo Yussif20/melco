@@ -1,9 +1,16 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { useTranslations, useLocale } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 import productsData from "@/data/productsData";
 
-export default function ProductsPage() {
+export default function ProductsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("Products");
   const locale = useLocale();
 

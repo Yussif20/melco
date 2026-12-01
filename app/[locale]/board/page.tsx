@@ -1,6 +1,13 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 
-export default function BoardPage() {
+export default function BoardPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("Board");
 
   const boardMembers = [

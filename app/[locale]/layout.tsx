@@ -1,5 +1,8 @@
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { hasLocale } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
 import { Inter, Tajawal } from "next/font/google";
 import { Metadata } from "next";
 import Header from "@/components/Header";
@@ -140,6 +143,13 @@ export async function generateMetadata({
   };
 }
 
+// Prerender both locales at build time; any other locale segment is a 404.
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export const dynamicParams = false;
+
 export default async function RootLayout({
   children,
   params,
@@ -148,6 +158,8 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
   const messages = await getMessages();
   const direction = locale === "ar" ? "rtl" : "ltr";
   const fontClass = locale === "ar" ? tajawal.variable : inter.variable;

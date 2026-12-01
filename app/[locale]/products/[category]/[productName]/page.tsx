@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,8 +15,18 @@ interface ProductPageProps {
   }>;
 }
 
+// Prerender every product. Names contain characters like "/" and "™", so keep
+// dynamicParams on: a URL encoded differently from the build still renders
+// (once, then cached) instead of 404ing.
+export function generateStaticParams() {
+  return Object.entries(productsData).flatMap(([category, data]) =>
+    data.products.map((product) => ({ category, productName: product.name }))
+  );
+}
+
 export default async function ProductPage({ params }: ProductPageProps) {
   const { category, productName, locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale });
 
   const decodedProductName = decodeURIComponent(productName);
@@ -82,21 +92,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center space-x-2 text-sm">
             <Link
-              href="/"
+              href={`/${locale}`}
               className="text-gray-600 dark:text-gray-400 hover:text-[#1F2937] dark:hover:text-white transition-colors"
             >
               {t("Navigation.home")}
             </Link>
             <span className="text-gray-400">/</span>
             <Link
-              href="/products"
+              href={`/${locale}/products`}
               className="text-gray-600 dark:text-gray-400 hover:text-[#1F2937] dark:hover:text-white transition-colors"
             >
               {t("Products.title")}
             </Link>
             <span className="text-gray-400">/</span>
             <Link
-              href={`/products/${category}`}
+              href={`/${locale}/products/${category}`}
               className="text-gray-600 dark:text-gray-400 hover:text-[#1F2937] dark:hover:text-white transition-colors"
             >
               {categoryTitle}

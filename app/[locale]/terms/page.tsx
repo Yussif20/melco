@@ -1,7 +1,14 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import ComingSoon from "@/components/ComingSoon";
 
-export default function TermsPage() {
+export default function TermsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("Terms");
 
   return (

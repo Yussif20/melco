@@ -1,9 +1,16 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import Image from "next/image";
 import { newsArticles, formatArticleDate } from "@/data/newsData";
 
-export default function NewsPage() {
+export default function NewsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("News");
   const locale = useLocale() as "en" | "ar";
 
