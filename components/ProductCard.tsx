@@ -6,6 +6,7 @@ import { Product, ProductColor } from "@/types/product";
 import ColorSelector from "./ColorSelector";
 import ProductImageViewer from "./ProductImageViewer";
 import CartButton from "./Cart/CartButton";
+import { productNameToPath } from "@/lib/productPath";
 
 interface ProductCardProps {
   product: Product;
@@ -41,9 +42,7 @@ export default function ProductCard({
   return (
     <div className="bg-white/70 backdrop-blur-sm dark:bg-gray-800/70 rounded-3xl shadow-xl border border-white/20 dark:border-gray-700/50 overflow-hidden hover:shadow-2xl transition-all duration-300 group flex flex-col h-full">
       <Link
-        href={`/${locale}/products/${category}/${encodeURIComponent(
-          product.name
-        )}`}
+        href={`/${locale}/products/${category}/${productNameToPath(product.name)}`}
         className="block"
       >
         <div className="relative w-full aspect-[4/3] bg-white flex items-center justify-center p-4 border-b border-gray-100 dark:border-gray-700 group-hover:-translate-y-2 transition-transform duration-300">
@@ -59,9 +58,7 @@ export default function ProductCard({
       <div className="p-6 flex flex-col flex-grow">
         <div className="flex-grow">
           <Link
-            href={`/${locale}/products/${category}/${encodeURIComponent(
-              product.name
-            )}`}
+            href={`/${locale}/products/${category}/${productNameToPath(product.name)}`}
           >
             <h3 className="font-bold text-xl text-gray-900 dark:text-white mb-3 line-clamp-2 group-hover:text-[#1F2937] dark:group-hover:text-blue-400 transition-colors">
               {product.name}
@@ -93,9 +90,7 @@ export default function ProductCard({
             className="w-full"
           />
           <Link
-            href={`/${locale}/products/${category}/${encodeURIComponent(
-              product.name
-            )}`}
+            href={`/${locale}/products/${category}/${productNameToPath(product.name)}`}
             className="flex items-center justify-center text-[#1F2937] dark:text-blue-400 font-semibold hover:gap-2 transition-all duration-300 text-sm"
           >
             <span>{viewDetailsText}</span>

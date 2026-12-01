@@ -6,21 +6,25 @@ import productsData from "@/data/productsData";
 import ContactForm from "@/components/ContactForm";
 import CartButton from "@/components/Cart/CartButton";
 import { ProductColor } from "@/types/product";
+import { productNameFromSegments } from "@/lib/productPath";
 
 interface ProductPageProps {
   params: Promise<{
     category: string;
-    productName: string;
+    productName: string[];
     locale: string;
   }>;
 }
 
-// Prerender every product. Names contain characters like "/" and "™", so keep
-// dynamicParams on: a URL encoded differently from the build still renders
-// (once, then cached) instead of 404ing.
+// Prerender every product, one route segment per "/" in its name (see
+// lib/productPath). Anything not listed here 404s (dynamicParams is false on the
+// [locale] layout).
 export function generateStaticParams() {
   return Object.entries(productsData).flatMap(([category, data]) =>
-    data.products.map((product) => ({ category, productName: product.name }))
+    data.products.map((product) => ({
+      category,
+      productName: product.name.split("/"),
+    }))
   );
 }
 
@@ -29,7 +33,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale });
 
-  const decodedProductName = decodeURIComponent(productName);
+  const decodedProductName = productNameFromSegments(productName);
 
   // Check if category exists
   if (!productsData[category as keyof typeof productsData]) {
